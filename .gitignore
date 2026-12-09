@@ -217,6 +217,13 @@ tempCodeRunnerFile.py
 # Marimo
 marimo/_static/
 marimo/_lsp/
+
+# project data and secrets - never commit
+*.parquet
+data/
+*.pem
+*.key
+.env
 __marimo__/
 
 # Streamlit

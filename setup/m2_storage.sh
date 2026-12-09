@@ -1,5 +1,5 @@
-# Adapted from: NET3204 Practical 03/04, HTCondor & Gluster docs; AI-assisted.
 #!/bin/bash
+# Adapted from: NET3204 Practical 03/04, HTCondor & Gluster docs; AI-assisted.
 # setup/m2_storage.sh - NET3204 storage setup (M2: GlusterFS, S3, NFS)
 # Record of commands run. Run each section on the node named.
 # Gluster: replica 2 on exec1 + exec2 now; upgrade to replica 3 when exec3 joins (16 Dec)

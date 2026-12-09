@@ -1,0 +1,1 @@
+# Adapted from: NET3204 Practical 03/04, HTCondor & Gluster docs; AI-assisted.

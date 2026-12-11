@@ -1,0 +1,264 @@
+zone_id,zone_name,class,note
+1,Newark Airport,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+2,Jamaica Bay,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+3,Allerton/Pelham Gardens,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+4,Alphabet City,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+5,Arden Heights,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+6,Arrochar/Fort Wadsworth,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+7,Astoria,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+8,Astoria Park,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+9,Auburndale,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+10,Baisley Park,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+11,Bath Beach,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+12,Battery Park,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+13,Battery Park City,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+14,Bay Ridge,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+15,Bay Terrace/Fort Totten,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+16,Bayside,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+17,Bedford,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+18,Bedford Park,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+19,Bellerose,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+20,Belmont,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+21,Bensonhurst East,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+22,Bensonhurst West,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+23,Bloomfield/Emerson Hill,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+24,Bloomingdale,outside,The TLC zone polygon has no area overlap with the MTA CBD geofence (srxy-5nxn).
+25,Boerum Hill,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+26,Borough Park,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+27,Breezy Point/Fort Tilden/Riis Beach,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+28,Briarwood/Jamaica Hills,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+29,Brighton Beach,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+30,Broad Channel,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+31,Bronx Park,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+32,Bronxdale,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+33,Brooklyn Heights,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+34,Brooklyn Navy Yard,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+35,Brownsville,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+36,Bushwick North,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+37,Bushwick South,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+38,Cambria Heights,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+39,Canarsie,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+40,Carroll Gardens,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+41,Central Harlem,outside,The TLC zone polygon has no area overlap with the MTA CBD geofence (srxy-5nxn).
+42,Central Harlem North,outside,The TLC zone polygon has no area overlap with the MTA CBD geofence (srxy-5nxn).
+43,Central Park,boundary,Approximately 0.9% of the TLC taxi-zone area (8meu-9t5y) overlaps the MTA CBD geofence (srxy-5nxn).
+44,Charleston/Tottenville,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+45,Chinatown,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+46,City Island,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+47,Claremont/Bathgate,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+48,Clinton East,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+49,Clinton Hill,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+50,Clinton West,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+51,Co-Op City,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+52,Cobble Hill,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+53,College Point,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+54,Columbia Street,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+55,Coney Island,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+56,Corona,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+57,Corona,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+58,Country Club,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+59,Crotona Park,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+60,Crotona Park East,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+61,Crown Heights North,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+62,Crown Heights South,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+63,Cypress Hills,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+64,Douglaston,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+65,Downtown Brooklyn/MetroTech,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+66,DUMBO/Vinegar Hill,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+67,Dyker Heights,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+68,East Chelsea,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+69,East Concourse/Concourse Village,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+70,East Elmhurst,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+71,East Flatbush/Farragut,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+72,East Flatbush/Remsen Village,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+73,East Flushing,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+74,East Harlem North,outside,The TLC zone polygon has no area overlap with the MTA CBD geofence (srxy-5nxn).
+75,East Harlem South,outside,The TLC zone polygon has no area overlap with the MTA CBD geofence (srxy-5nxn).
+76,East New York,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+77,East New York/Pennsylvania Avenue,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+78,East Tremont,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+79,East Village,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+80,East Williamsburg,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+81,Eastchester,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+82,Elmhurst,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+83,Elmhurst/Maspeth,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+84,Eltingville/Annadale/Prince's Bay,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+85,Erasmus,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+86,Far Rockaway,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+87,Financial District North,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+88,Financial District South,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+89,Flatbush/Ditmas Park,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+90,Flatiron,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+91,Flatlands,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+92,Flushing,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+93,Flushing Meadows-Corona Park,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+94,Fordham South,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+95,Forest Hills,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+96,Forest Park/Highland Park,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+97,Fort Greene,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+98,Fresh Meadows,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+99,Freshkills Park,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+100,Garment District,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+101,Glen Oaks,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+102,Glendale,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+103,Governor's Island/Ellis Island/Liberty Island,outside,Harbor island outside the MTA CBD geofence (srxy-5nxn).
+104,Governor's Island/Ellis Island/Liberty Island,outside,Harbor island outside the MTA CBD geofence (srxy-5nxn).
+105,Governor's Island/Ellis Island/Liberty Island,outside,Harbor island outside the MTA CBD geofence (srxy-5nxn).
+106,Gowanus,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+107,Gramercy,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+108,Gravesend,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+109,Great Kills,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+110,Great Kills Park,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+111,Green-Wood Cemetery,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+112,Greenpoint,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+113,Greenwich Village North,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+114,Greenwich Village South,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+115,Grymes Hill/Clifton,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+116,Hamilton Heights,outside,The TLC zone polygon has no area overlap with the MTA CBD geofence (srxy-5nxn).
+117,Hammels/Arverne,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+118,Heartland Village/Todt Hill,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+119,Highbridge,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+120,Highbridge Park,outside,The TLC zone polygon has no area overlap with the MTA CBD geofence (srxy-5nxn).
+121,Hillcrest/Pomonok,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+122,Hollis,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+123,Homecrest,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+124,Howard Beach,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+125,Hudson Sq,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+126,Hunts Point,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+127,Inwood,outside,The TLC zone polygon has no area overlap with the MTA CBD geofence (srxy-5nxn).
+128,Inwood Hill Park,outside,The TLC zone polygon has no area overlap with the MTA CBD geofence (srxy-5nxn).
+129,Jackson Heights,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+130,Jamaica,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+131,Jamaica Estates,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+132,JFK Airport,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+133,Kensington,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+134,Kew Gardens,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+135,Kew Gardens Hills,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+136,Kingsbridge Heights,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+137,Kips Bay,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+138,LaGuardia Airport,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+139,Laurelton,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+140,Lenox Hill East,boundary,Approximately 1.6% of the TLC taxi-zone area (8meu-9t5y) overlaps the MTA CBD geofence (srxy-5nxn).
+141,Lenox Hill West,boundary,Approximately 5.0% of the TLC taxi-zone area (8meu-9t5y) overlaps the MTA CBD geofence (srxy-5nxn).
+142,Lincoln Square East,boundary,Approximately 14.1% of the TLC taxi-zone area (8meu-9t5y) overlaps the MTA CBD geofence (srxy-5nxn).
+143,Lincoln Square West,boundary,Approximately 12.6% of the TLC taxi-zone area (8meu-9t5y) overlaps the MTA CBD geofence (srxy-5nxn).
+144,Little Italy/NoLiTa,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+145,Long Island City/Hunters Point,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+146,Long Island City/Queens Plaza,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+147,Longwood,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+148,Lower East Side,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+149,Madison,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+150,Manhattan Beach,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+151,Manhattan Valley,outside,The TLC zone polygon has no area overlap with the MTA CBD geofence (srxy-5nxn).
+152,Manhattanville,outside,The TLC zone polygon has no area overlap with the MTA CBD geofence (srxy-5nxn).
+153,Marble Hill,outside,The TLC zone polygon has no area overlap with the MTA CBD geofence (srxy-5nxn).
+154,Marine Park/Floyd Bennett Field,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+155,Marine Park/Mill Basin,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+156,Mariners Harbor,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+157,Maspeth,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+158,Meatpacking/West Village West,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+159,Melrose South,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+160,Middle Village,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+161,Midtown Center,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+162,Midtown East,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+163,Midtown North,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+164,Midtown South,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+165,Midwood,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+166,Morningside Heights,outside,The TLC zone polygon has no area overlap with the MTA CBD geofence (srxy-5nxn).
+167,Morrisania/Melrose,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+168,Mott Haven/Port Morris,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+169,Mount Hope,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+170,Murray Hill,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+171,Murray Hill-Queens,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+172,New Dorp/Midland Beach,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+173,North Corona,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+174,Norwood,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+175,Oakland Gardens,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+176,Oakwood,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+177,Ocean Hill,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+178,Ocean Parkway South,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+179,Old Astoria,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+180,Ozone Park,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+181,Park Slope,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+182,Parkchester,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+183,Pelham Bay,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+184,Pelham Bay Park,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+185,Pelham Parkway,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+186,Penn Station/Madison Sq West,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+187,Port Richmond,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+188,Prospect-Lefferts Gardens,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+189,Prospect Heights,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+190,Prospect Park,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+191,Queens Village,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+192,Queensboro Hill,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+193,Queensbridge/Ravenswood,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+194,Randalls Island,outside,The TLC zone polygon has no area overlap with the MTA CBD geofence (srxy-5nxn).
+195,Red Hook,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+196,Rego Park,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+197,Richmond Hill,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+198,Ridgewood,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+199,Rikers Island,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+200,Riverdale/North Riverdale/Fieldston,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+201,Rockaway Park,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+202,Roosevelt Island,outside,The TLC zone polygon has no area overlap with the MTA CBD geofence (srxy-5nxn).
+203,Rosedale,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+204,Rossville/Woodrow,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+205,Saint Albans,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+206,Saint George/New Brighton,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+207,Saint Michaels Cemetery/Woodside,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+208,Schuylerville/Edgewater Park,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+209,Seaport,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+210,Sheepshead Bay,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+211,SoHo,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+212,Soundview/Bruckner,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+213,Soundview/Castle Hill,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+214,South Beach/Dongan Hills,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+215,South Jamaica,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+216,South Ozone Park,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+217,South Williamsburg,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+218,Springfield Gardens North,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+219,Springfield Gardens South,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+220,Spuyten Duyvil/Kingsbridge,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+221,Stapleton,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+222,Starrett City,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+223,Steinway,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+224,Stuy Town/Peter Cooper Village,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+225,Stuyvesant Heights,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+226,Sunnyside,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+227,Sunset Park East,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+228,Sunset Park West,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+229,Sutton Place/Turtle Bay North,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+230,Times Sq/Theatre District,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+231,TriBeCa/Civic Center,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+232,Two Bridges/Seward Park,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+233,UN/Turtle Bay South,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+234,Union Sq,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+235,University Heights/Morris Heights,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+236,Upper East Side North,outside,The TLC zone polygon has no area overlap with the MTA CBD geofence (srxy-5nxn).
+237,Upper East Side South,boundary,Approximately 6.9% of the TLC taxi-zone area (8meu-9t5y) overlaps the MTA CBD geofence (srxy-5nxn).
+238,Upper West Side North,outside,The TLC zone polygon has no area overlap with the MTA CBD geofence (srxy-5nxn).
+239,Upper West Side South,outside,The TLC zone polygon has no area overlap with the MTA CBD geofence (srxy-5nxn).
+240,Van Cortlandt Park,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+241,Van Cortlandt Village,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+242,Van Nest/Morris Park,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+243,Washington Heights North,outside,The TLC zone polygon has no area overlap with the MTA CBD geofence (srxy-5nxn).
+244,Washington Heights South,outside,The TLC zone polygon has no area overlap with the MTA CBD geofence (srxy-5nxn).
+245,West Brighton,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+246,West Chelsea/Hudson Yards,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+247,West Concourse,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+248,West Farms/Bronx River,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+249,West Village,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+250,Westchester Village/Unionport,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+251,Westerleigh,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+252,Whitestone,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+253,Willets Point,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+254,Williamsbridge/Olinville,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+255,Williamsburg (North Side),outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+256,Williamsburg (South Side),outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+257,Windsor Terrace,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+258,Woodhaven,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+259,Woodlawn/Wakefield,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+260,Woodside,outside,"Outside Manhattan, which contains the MTA Congestion Relief Zone."
+261,World Trade Center,inside,Listed in MTA Central Business District Taxi Zones (yfdc-w5jh).
+262,Yorkville East,outside,The TLC zone polygon has no area overlap with the MTA CBD geofence (srxy-5nxn).
+263,Yorkville West,outside,The TLC zone polygon has no area overlap with the MTA CBD geofence (srxy-5nxn).

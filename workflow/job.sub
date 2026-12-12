@@ -1,0 +1,18 @@
+# job.sub - generic submit file; DAG VARS set name, interp, script, args, mem, root
+# Adapted from: NET3204 "How DAGMan Runs a Workflow"; HTCondor docs; AI-assisted
+executable              = $(interp)
+transfer_executable     = false
+arguments               = $(script) $(args)
+transfer_input_files    = /home/ubuntu/ds/analysis/$(script), /home/ubuntu/ds/analysis/crz_zones.csv
+environment             = "DS_ROOT=$(root)"
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT
+requirements            = (TARGET.HasGluster =?= True)
+request_cpus            = 1
+request_memory          = $(mem)
+job_lease_duration      = 60
+# relative paths = inside the run folder where the DAG was submitted
+output = out/$(name).out
+error  = out/$(name).err
+log    = taxi.log
+queue

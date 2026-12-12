@@ -4,7 +4,8 @@ executable              = $(interp)
 transfer_executable     = false
 arguments               = $(script) $(args)
 transfer_input_files    = /home/ubuntu/ds/analysis/$(script), /home/ubuntu/ds/analysis/crz_zones.csv
-environment             = "DS_ROOT=$(root)"
+environment             = "DS_ROOT=$(root) HOME=/home/ubuntu 
+PATH=/usr/local/bin:/usr/bin:/bin:/snap/bin"
 should_transfer_files   = YES
 when_to_transfer_output = ON_EXIT
 requirements            = (TARGET.HasGluster =?= True)

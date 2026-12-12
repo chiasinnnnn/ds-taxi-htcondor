@@ -27,7 +27,7 @@ for f in FLEETS:
         if f == "fhvhv":                 # largest jobs (~20M rows) start first
             lines.append(f"PRIORITY {n} 10")
         s1.append(n)
-node("COMBINE", PY, "combine.py", str(N_BATCHES), "1800MB")
+node("COMBINE", PY, "combine.py", str(N_BATCHES), "3500MB")
 s2 = [f"S2_{b:02d}" for b in range(N_BATCHES)]
 for b, n in enumerate(s2):
     node(n, PY, "stage2.py", f"{b} {N_BATCHES}", "1800MB")

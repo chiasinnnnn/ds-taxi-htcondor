@@ -18,21 +18,21 @@ def node(name, interp, script, args, mem):
                  f'args="{args}" mem="{mem}" root="{ROOT}"')
     lines.append(f"RETRY {name} 2")
 
-node("DOWNLOAD", SH, "download.sh", BUCKET, "1GB")
+node("DOWNLOAD", SH, "download.sh", BUCKET, "512MB")
 s1 = []
 for f in FLEETS:
     for m in MONTHS:
         n = f"S1_{f}_{m.replace('-', '_')}"
-        node(n, PY, "stage1.py", f"{f} {m}", "1800MB")
+        node(n, PY, "stage1.py", f"{f} {m}", "1500MB")
         if f == "fhvhv":                 # largest jobs (~20M rows) start first
             lines.append(f"PRIORITY {n} 10")
         s1.append(n)
-node("COMBINE", PY, "combine.py", str(N_BATCHES), "3500MB")
+node("COMBINE", PY, "combine.py", str(N_BATCHES), "512MB")
 s2 = [f"S2_{b:02d}" for b in range(N_BATCHES)]
 for b, n in enumerate(s2):
-    node(n, PY, "stage2.py", f"{b} {N_BATCHES}", "1800MB")
-node("MERGE", PY, "merge.py", "", "1800MB")
-node("UPLOAD", SH, "upload.sh", BUCKET, "1GB")
+    node(n, PY, "stage2.py", f"{b} {N_BATCHES}", "512MB")
+node("MERGE", PY, "merge.py", "", "512MB")
+node("UPLOAD", SH, "upload.sh", BUCKET, "512MB")
 
 lines.append("PARENT DOWNLOAD CHILD " + " ".join(s1))
 lines.append("PARENT " + " ".join(s1) + " CHILD COMBINE")

@@ -1,8 +1,8 @@
 #!/bin/bash
-# Adapted from: NET3204 Practical 03/04, HTCondor & Gluster docs; AI-assisted.
+# Adapted from: NET3204 Practical 03/04, HTCondor & Gluster docs; AI-assisted (for troubleshooting)
 # setup/m2_storage.sh - NET3204 storage setup (M2: GlusterFS, S3, NFS)
 # Record of commands run. Run each section on the node named.
-# Gluster: replica 2 on exec1 + exec2 now; upgrade to replica 3 when exec3 joins (16 Dec)
+# Gluster: replica 3 on exec1, exec2, exec3 (replica 2 until exec3 joined, 16-17 Dec)
 # Ubuntu 24.04, GlusterFS 11.1, us-east-1
 
 ## 1. exec1, exec2: install Gluster + prepare 30 GB brick disk
@@ -60,8 +60,32 @@ sudo apt install -y nfs-common && sudo mkdir -p /mnt/nfs
 echo 'submit:/srv/nfs/ds /mnt/nfs nfs defaults,_netdev 0 0' | sudo tee -a /etc/fstab
 sudo systemctl daemon-reload && sudo mount -a
 
+## 8. exec3 joins: upgrade gv0 to replica 3 (17 Dec 2026)
+# exec3: section 1 (brick disk), then check: ls /data/brick1  -> gv0
+# exec1 (wait until peer status shows exec3 "Peer in Cluster" before add-brick):
+sudo gluster peer probe exec3
+sudo gluster peer status
+sudo gluster volume add-brick gv0 replica 3 exec3:/data/brick1/gv0
+sudo gluster volume heal gv0 full
+sudo gluster volume heal gv0 info        # 0 entries on all 3 bricks
+sudo gluster volume info                 # Number of Bricks: 1 x 3 = 3
+# exec3: Gluster mount, NFS client, HasGluster (same as sections 3, 7, 4)
+sudo mkdir -p /mnt/gluster /mnt/nfs
+echo 'localhost:/gv0 /mnt/gluster glusterfs defaults,_netdev,x-systemd.requires=glusterd.service,x-systemd.automount 0 0' | sudo tee -a /etc/fstab
+echo 'submit:/srv/nfs/ds /mnt/nfs nfs defaults,_netdev 0 0' | sudo tee -a /etc/fstab
+sudo systemctl daemon-reload && sudo mount -a
+echo -e 'HasGluster = True\nSTARTD_ATTRS = $(STARTD_ATTRS) HasGluster' | sudo tee /etc/condor/config.d/97-storage.conf
+sudo condor_reconfig
+# submit: exec3 added as a backup volfile server
+sudo sed -i 's/backup-volfile-servers=exec2 /backup-volfile-servers=exec2:exec3 /' /etc/fstab
+sudo systemctl daemon-reload
+# Heal full: started 05:07:55 UTC, last file healed 05:10:06 (2 min 11 s, ~14 GB);
+# exec3 brick 14G, same as exec1.
+
 ## Issues fixed
 # SSH "Operation timed out" -> Learner Lab session had ended and instances were stopped;
 # M1 restarted the lab, submit public IP changed, updated HostName in ~/.ssh/config.
 # Home network showed an IPv6 address -> used curl -4 ifconfig.me to get the IPv4 for the SG rule.
 # mount "(hint) fstab has been modified" -> ran sudo systemctl daemon-reload.
+# add-brick failed "Host exec3 is not in 'Peer in Cluster' state" -> ran in the same second
+#   as peer probe; waited for "Peer in Cluster" in peer status, then reran add-brick.

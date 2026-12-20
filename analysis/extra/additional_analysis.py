@@ -35,7 +35,7 @@ COUNTS = ["trips_to", "trips_to_out"]
 BATCHES, DRAWS, SEED = 30, 1000, 3204
 
 
-def read_panel(root):
+def read_panel(root, calendar=False):
     """Reduce one partition at a time to daily totals, retaining a fixed zone set."""
     zones = pd.read_csv(root / "crz_zones.csv", usecols=["zone_id", "class"])
     if sorted(zones.zone_id) != list(range(1, 264)):
@@ -51,10 +51,10 @@ def read_panel(root):
         bad = sorted(p.name for p in found.symmetric_difference(files))
         raise ValueError(f"Expected batches 00-29. Missing or unexpected: {bad}")
 
-    # Tolling started 5 Jan 2025. Match the two January windows and omit leap day.
-    dates = pd.date_range("2024-01-05", "2025-12-31")
-    md = dates.month * 100 + dates.day
-    dates = dates[(md >= 105) & (md != 229)]
+    # The calendar placebo needs the five early-2024 dates excluded by Stage 2.
+    dates = pd.date_range("2024-01-01", "2025-12-31")
+    if not calendar:
+        dates = dates[matched(dates)]
     parts = []
     coverage = {fleet: set() for fleet in FLEETS}
     for batch, path in enumerate(files):
@@ -80,7 +80,7 @@ def read_panel(root):
         frame["eligible"] = frame.trips_to.where(~outside, frame.trips_to_out)
         keep = frame.date.isin(dates)
         if frame.loc[keep, "date"].nunique() != len(dates):
-            raise ValueError(f"{path.name}: incomplete set of matched dates")
+            raise ValueError(f"{path.name}: incomplete set of required dates")
         for fleet, rows in frame.loc[keep, ["fleet", "date"]].groupby("fleet", observed=True):
             coverage[fleet].update(pd.DatetimeIndex(rows.date.unique()))
 
@@ -99,34 +99,31 @@ def read_panel(root):
     return panel, classes.loc[panel.columns], absent
 
 
-def calculate(panel, classes, absent):
-    """Calculate annual rates over matched days, never averaging zone percentages."""
-    years = panel.groupby(panel.index.year).mean().T
-    monthly = pd.DataFrame(index=panel.index.to_period("M").unique())
-    monthly.index.name = "month"
-    monthly["days"] = panel.groupby(panel.index.to_period("M")).size()
-    summary = dict(days_per_year=len(panel) // 2, omitted_zone_ids=" ".join(map(str, absent)),
-                   bootstrap_draws=DRAWS, seed=SEED)
+def matched(index):
+    md = index.month * 100 + index.day
+    return (md >= 105) & (md != 229)
+
+
+def compare(before_days, after_days, classes):
+    """Compare paired zone means. Ratios use group means, not mean zone growth."""
+    paired_means = pd.concat([before_days.mean(), after_days.mean()], axis=1)
     rng = np.random.default_rng(SEED)
+    summary = dict(bootstrap_draws=DRAWS, seed=SEED)
     boot = {}
     for group in GROUPS:
         ids = classes[classes == group].index
         if len(ids) < 2:
             raise ValueError(f"Need at least two observed {group} zones")
-        paired = years.loc[ids, [2024, 2025]].to_numpy(dtype=float)
+        paired = paired_means.loc[ids].to_numpy(dtype=float)
         before, after = paired.mean(axis=0)
-        if before <= 0:
-            raise ValueError(f"{group}: percentage undefined for a zero 2024 mean")
+        if before <= 0 or not np.isfinite(paired).all():
+            raise ValueError(f"{group}: zero 2024 baseline or invalid period mean")
         summary[group + "_zones"] = len(ids)
-        summary[group + "_2024"] = before
-        summary[group + "_2025"] = after
+        summary[group + "_before"] = before
+        summary[group + "_after"] = after
         summary[group + "_change"] = after - before
         summary[group + "_pct"] = 100 * (after / before - 1)
-        per_day = panel[ids].mean(axis=1)
-        monthly[group] = per_day.groupby(panel.index.to_period("M")).mean()
-        monthly[group + "_index"] = 100 * monthly[group] / before
-
-        # Sample both years together for each zone. Recompute both denominators.
+        # Draw whole zones within each class and keep each zone's two periods together.
         samples = rng.choice(len(ids), size=(DRAWS, len(ids)), replace=True)
         base, follow = paired[samples].mean(axis=1).T
         if (base <= 0).any():
@@ -137,70 +134,97 @@ def calculate(panel, classes, absent):
     summary["did_pp"] = summary["inside_pct"] - summary["outside_pct"]
     summary["ci_low_pp"], summary["ci_high_pp"] = np.percentile(
         boot["inside"] - boot["outside"], [2.5, 97.5])
+    return summary
+
+
+def calculate(panel, classes, absent):
+    """Keep the original annual estimates and rebase only the monthly chart."""
+    panel = panel.loc[matched(panel.index)]
+    values = compare(panel.loc["2024"], panel.loc["2025"], classes)
+    summary = dict(days_per_year=len(panel) // 2, omitted_zone_ids=" ".join(map(str, absent)))
+    for key, value in values.items():
+        summary[key.replace("_before", "_2024").replace("_after", "_2025")] = value
+    periods = panel.index.to_period("M")
+    monthly = panel.groupby(periods).size().to_frame("days")
+    monthly.index.name = "month"
+    for group in GROUPS:
+        ids = classes[classes == group].index
+        monthly[group] = panel[ids].mean(axis=1).groupby(periods).mean()
+        jan = monthly.loc["2024-01", group]
+        if jan <= 0:
+            raise ValueError(f"{group}: cannot index a zero January baseline")
+        monthly[group + "_index"] = 100 * monthly[group] / jan
     return summary, monthly
 
 
+def placebo(panel, classes):
+    """Use daily means to account for unequal half-year lengths. No 2025 data."""
+    year = panel.loc["2024"]
+    rows = []
+    for name, data in (("calendar", year), ("matched", year.loc[matched(year.index)])):
+        pre, post = data.loc[:"2024-06-30"], data.loc["2024-07-01":]
+        if (len(pre), len(post)) != (182 if name == "calendar" else 177, 184):
+            raise ValueError("Incomplete 2024 placebo sample")
+        rows.append(dict(sample=name, cutoff="2024-07-01", days_before=len(pre),
+                         days_after=len(post), **compare(pre, post, classes)))
+    return pd.DataFrame(rows)
+
+
 def plot_months(monthly, path):
-    """Show both the original scale and relative paths on a common time axis."""
+    """Plot monthly averages at mid-month, with the true intervention date."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from matplotlib.ticker import MaxNLocator, StrMethodFormatter
 
-    ink, muted = "#152F45", "#496176"
-    fig, axes = plt.subplots(2, 1, figsize=(12.4, 8))
-    fig.subplots_adjust(left=.095, right=.97, top=.784, bottom=.155, hspace=.72)
-    fig.text(.04, .932, "Daily drop-offs inside and outside the charging zone",
-             fontsize=21, weight="bold", color=ink)
-    fig.text(.04, .885, "Monthly averages per observed taxi zone across all three fleets",
+    ink, muted = "#142F43", "#435D70"
+    fig, ax = plt.subplots(figsize=(11, 5.8))
+    fig.subplots_adjust(left=.085, right=.96, top=.75, bottom=.255)
+    fig.text(.034, .91, "Daily drop-offs per taxi zone", fontsize=21, weight="bold", color=ink)
+    fig.text(.035, .85, "Monthly averages across three fleets   /   January 2024 = 100 for each group",
              fontsize=12, color=muted)
-    x = np.arange(len(monthly))
-    months = [p.strftime("%b") for p in monthly.index]
-    for ax, suffix, title in zip(axes, ("", "_index"),
-                                 ("Drop-offs per zone per day", "Relative to each group’s 2024 average (100)")):
-        ax.set_title(title, loc="left", fontsize=12, color=ink, weight="bold", pad=12)
-        ax.axvspan(11.5, 23.5, color="#F0F5F9", zorder=0)
-        ax.axvline(11.5, color="#798C9D", lw=1.1, ls="--")
-        if suffix:
-            ax.axhline(100, color="#98A7B5", lw=1, ls=":")
-        for group, colour, marker, style in (("inside", "#00756D", "o", "-"),
-                                              ("outside", "#B54B18", "s", "--")):
-            ax.plot(x, monthly[group + suffix], label=group.capitalize(), color=colour,
-                    lw=2.2, ls=style, marker=marker, ms=5, markeredgecolor="white", markeredgewidth=.6)
-        if not suffix:
-            ax.set_ylim(bottom=0)
-        ax.set_xlim(-.5, 23.5)
-        ax.set_xticks(x)
-        ax.set_xticklabels(months)
-        ax.yaxis.set_major_locator(MaxNLocator(nbins=5))
-        ax.yaxis.set_major_formatter(StrMethodFormatter("{x:,.5g}"))
-        ax.tick_params(length=0, pad=6, colors=muted, labelsize=9)
-        ax.set_axisbelow(True)
-        ax.grid(axis="y", color="#DDE5EC", linewidth=.8)
-        for spine in ax.spines.values():
-            spine.set_visible(False)
-        for pos, label in ((.25, "2024   /   Before pricing"), (.75, "2025   /   Pricing from 5 January")):
-            ax.text(pos, -.235, label, transform=ax.transAxes, color=muted,
-                    fontsize=10, weight="bold", ha="center")
-    axes[0].legend(loc="lower right", bbox_to_anchor=(1, 1.012), ncol=2, frameon=False,
-                   fontsize=11, labelcolor=ink, borderaxespad=0)
-    fig.text(.04, .032, "Both years exclude 1–4 January and leap day. Outside trips start and end outside the zone.",
-             fontsize=10, color=muted)
-    fig.savefig(path, dpi=180, facecolor="white")
+    x = monthly.index.to_timestamp() + pd.Timedelta(days=14)
+    policy = pd.Timestamp("2025-01-05")
+    ax.axvline(policy, color=ink, lw=1.4, ls="--")
+    ax.text(policy, 1.045, "  5 Jan 2025  ·  Pricing begins", transform=ax.get_xaxis_transform(),
+            fontsize=10, color=ink, weight="bold")
+    ax.axhline(100, color="#98A7B5", lw=1.1)
+    for group, colour, marker, label in [
+            ("inside", "#005E87", "o", "Inside"),
+            ("outside", "#BA4919", "s", "Outside")]:
+        ax.plot(x, monthly[group + "_index"], marker=marker, color=colour, lw=2.1,
+                ms=5, label=label, markeredgecolor="white", markeredgewidth=.65)
+    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.005), frameon=False, ncol=2,
+              fontsize=11, borderaxespad=0)
+    ax.set_xticks(x[::2], [p.strftime("%b\n%Y") if p.month == 1 else p.strftime("%b")
+                           for p in monthly.index[::2]])
+    ax.set_xlim(pd.Timestamp("2024-01-01"), pd.Timestamp("2026-01-01"))
+    ax.margins(y=.09)
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", color="#E0E7EC")
+    ax.tick_params(length=0, pad=7, labelsize=10, colors=muted)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    fig.text(.035, .085, "Inside counts all eligible drop-offs. Outside requires both ends outside. Boundary zones are excluded.",
+             fontsize=10.3, color=ink)
+    fig.text(.035, .035, "Source: NYC TLC trip records, 2024–25. Both January samples begin on 5 January. Leap day is excluded.",
+             fontsize=9.6, color=muted)
+    fig.savefig(path, dpi=280, facecolor="white")
     plt.close(fig)
 
 
 def run(root):
-    panel, classes, absent = read_panel(root)
+    panel, classes, absent = read_panel(root, calendar=True)
+    checks = placebo(panel, classes)
     result, monthly = calculate(panel, classes, absent)
-    dest = root / "extra_results"
+    dest = root / "extra"
     dest.mkdir(exist_ok=True)
-    names = ["monthly_trends.png", "monthly_trends.csv", "percentage_did.csv"]
+    names = ["monthly_trends.png", "monthly_trends.csv", "percentage_did.csv", "placebo_did.csv"]
     with TemporaryDirectory(dir=dest) as scratch:
         temp = Path(scratch)
         plot_months(monthly, temp / names[0])
         monthly.to_csv(temp / names[1], float_format="%.10f")
         pd.DataFrame([result]).to_csv(temp / names[2], index=False, float_format="%.10f")
+        checks.to_csv(temp / names[3], index=False, float_format="%.10f")
         for name in names:
             os.replace(temp / name, dest / name)
     print(f"{BATCHES} batches, {len(monthly)} months, {result['days_per_year']} days per year")
@@ -212,6 +236,9 @@ def run(root):
     print(f"Level DiD: {result['did_dropoffs_per_zone_day']:+.4f} drop-offs per zone per day")
     print(f"Growth gap: {result['did_pp']:+.3f} percentage points "
           f"(95% zone bootstrap: {result['ci_low_pp']:+.3f} to {result['ci_high_pp']:+.3f})")
+    for check in checks.itertuples():
+        print(f"1 Jul 2024 placebo ({check.sample}, {check.days_before} vs {check.days_after} days): "
+              f"{check.did_pp:+.3f} pp (95% CI {check.ci_low_pp:+.3f} to {check.ci_high_pp:+.3f})")
     print(f"Wrote {', '.join(names)} to {dest}")
     return result
 

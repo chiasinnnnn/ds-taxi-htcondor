@@ -81,7 +81,6 @@ ds-taxi-htcondor/
     ├── did_summary.csv             Final DiD estimates
     └── *.png                       Charts
 ```
-```
 
 ## How to run
 

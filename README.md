@@ -49,9 +49,6 @@ DAGMan retries a failed job up to twice.
 ## Repository layout
 
 ```
-## Repository layout
-
-```
 ds-taxi-htcondor/
 ├── README.md
 ├── .gitignore
@@ -63,7 +60,7 @@ ds-taxi-htcondor/
 ├── workflow/                       Define the 106-job DAG
 │   ├── README.md
 │   ├── make_dag.py                 Writes taxi.dag (jobs, order, retries, priorities)
-│   └── job.sub                     HTCondor submit file shared by every job
+│   ├── job.sub                     HTCondor submit file shared by every job
 │   └── stats.sh                    Calculates a run's timings from its HTCondor history
 ├── analysis/                       Code that the jobs run
 │   ├── README.md

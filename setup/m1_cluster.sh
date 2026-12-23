@@ -13,6 +13,7 @@ sudo tee -a /etc/hosts <<'EOF'
 172.31.28.10 submit
 172.31.25.127 exec1
 172.31.25.211 exec2
+172.31.16.192 exec3
 EOF
 sudo hostnamectl set-hostname <cm|submit|exec1|exec2>
 echo 'preserve_hostname: true' | sudo tee /etc/cloud/cloud.cfg.d/99-keep-hostname.cfg

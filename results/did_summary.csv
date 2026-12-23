@@ -1,0 +1,2 @@
+inside_zones,inside_mean_change,inside_ci_low,inside_ci_high,outside_zones,outside_mean_change,outside_ci_low,outside_ci_high,did_effect,ci_low,ci_high,unit,comparison,weighting,interval,resamples,seed,omitted_zones,omitted_zone_ids
+38,-12.7222627205,-51.9002624289,30.2325812801,218,109.5257058629,97.0075475234,122.9320300389,-122.2479685834,-161.4063878270,-79.0290698888,drop-offs per zone per day,2025 minus 2024,equal per observed zone,95% within-group zone bootstrap,1000,3204,1,103

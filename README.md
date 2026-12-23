@@ -2,133 +2,171 @@
 
 NET3204 Distributed Systems, Final Project (Sunway University, September 2026 semester)
 
-This project measures whether NYC's congestion pricing (started 5 January 2025 in the Manhattan Congestion Relief Zone) is **associated with** a change in taxi and ride-hail trips. It compares 2024 and 2025 using a difference-in-differences (DiD) design: zones inside the charging zone versus zones outside it.
+New York City began charging vehicles to enter Manhattan's Congestion Relief Zone on 5 January 2025. This project tests whether the charge is **associated with** a change in taxi and ride-hail drop-offs. It compares 2024 with 2025, inside and outside the zone, using difference-in-differences (DiD).
 
-The analysis runs as a 106-job HTCondor DAGMan workflow on a 5-node AWS cluster with GlusterFS replicated storage.
+The analysis processes 574 million trips as a 106-job HTCondor DAGMan workflow on a five-node AWS cluster with replicated GlusterFS storage.
 
 ## Team
 
-| Member | Role |
+| Member | Main responsibility |
 |---|---|
-| Chia Sin (M1) | Cluster lead: HTCondor pool, DAGMan workflow, benchmarks, fault-tolerance test |
+| Chia Sin (M1) | Cluster, DAGMan workflow, benchmark runs, crash test |
 | Jeremy (M2) | Storage: GlusterFS, NFS, S3 |
-| Khai Shuen (M3) | Data preparation, Stage 1, COMBINE, scaling analysis (group leader) |
+| Khai Shuen (M3) | Data, Stage 1, COMBINE, scaling analysis |
 | Yi Jong (M4) | Stage 2, MERGE, DiD analysis, charts |
 
 ## Architecture
 
 | Node | Role |
 |---|---|
-| cm | Central manager (collector and negotiator) |
-| submit | Submits the DAG, runs DAGMan |
-| exec1, exec2, exec3 | Execute nodes, each holding one GlusterFS brick |
+| cm | Central manager: collector and negotiator |
+| submit | Job queue, DAGMan, NFS server |
+| exec1, exec2, exec3 | Run jobs; each holds one GlusterFS brick |
 
-- **Instances:** 5 × t3.medium, Ubuntu 24.04, AWS Academy Learner Lab
-- **Scheduler:** HTCondor 26.1.0 with partitionable slots, pool-password and IDTOKENS authentication, and a custom `HasGluster` ClassAd so jobs only land on nodes with the shared volume mounted
-- **Storage:** GlusterFS 11.1, volume `gv0`, replica 3 (one brick per execute node). NFS was tested as an alternative.
-- **Input and output:** raw TLC Parquet files and final results are kept in the S3 bucket `ds-taxi-htcondor-2026` (all public access blocked)
+- **Instances:** 5 × t3.medium (2 vCPU, 4 GB), Ubuntu 24.04, us-east-1, AWS Academy Learner Lab
+- **Scheduler:** HTCondor 26.1.0. Jobs run only on nodes that advertise `HasGluster = True`.
+- **Shared storage:** GlusterFS 11.1, replica 3. NFS is used as a comparison.
+- **Durable storage:** Amazon S3, for raw data and results
 - **Software:** Python 3.12.3, pandas 3.1.2, pyarrow 26.0.1, AWS CLI 2.35.21
 
-## Workflow (106 jobs)
+## Workflow
 
 ```
-DOWNLOAD -> STAGE 1 (x[N] in parallel) -> COMBINE -> STAGE 2 (x[N] in parallel) -> MERGE -> UPLOAD
+DOWNLOAD (1) -> STAGE 1 (72) -> COMBINE (1) -> STAGE 2 (30) -> MERGE (1) -> UPLOAD (1)
 ```
 
 | Step | What it does | Memory request |
 |---|---|---|
-| DOWNLOAD | Copies the raw TLC files from S3 to the Gluster volume | 512 MB |
-| STAGE 1 | Cleans one month and service of trips, aggregates them to zone-hour counts | 1500 MB |
-| COMBINE | Joins all Stage 1 outputs (8,630,124 zone-hour rows) | 512 MB |
-| STAGE 2 | Computes per-group daily counts for the DiD | 512 MB |
-| MERGE | Produces `did_summary.csv` with estimates and confidence intervals | 512 MB |
-| UPLOAD | Copies results back to S3 | 512 MB |
+| DOWNLOAD | Syncs raw files from S3 to shared storage | 512 MB |
+| STAGE 1 | One job per fleet and month: cleans trips and counts them by zone and hour | 1500 MB |
+| COMBINE | Joins the 72 outputs (8,630,124 rows), checks totals, splits by zone into 30 batches | 512 MB |
+| STAGE 2 | One job per batch (about nine zones): effects with bootstrapped confidence intervals | 512 MB |
+| MERGE | Compares inside with outside zones; writes `did_summary.csv` and charts | 512 MB |
+| UPLOAD | Copies results to S3 | 512 MB |
 
-Every job has `RETRY 2` in DAGMan, so a failed job is rerun automatically. If the DAG is interrupted, DAGMan writes a rescue file and resumes from it.
+DAGMan retries a failed job up to twice.
 
 ## Repository layout
 
 ```
-[job.sub]          HTCondor submit description shared by all jobs
-[make_dag.py]      Generates taxi.dag (106 nodes and dependencies)
-[stage1.py]        Stage 1 cleaning and aggregation
-[combine.py]       COMBINE step
-[stage2.py]        Stage 2
-[merge.py]         MERGE and DiD estimates
-[upload.sh]        UPLOAD to S3
-[config/]          HTCondor config snippets (e.g. 96-tuning.conf, 97-storage.conf)
-[stats.sh]         Extracts timings from a run's HTCondor history
+## Repository layout
+
+```
+ds-taxi-htcondor/
+├── README.md
+├── .gitignore
+├── setup/                          Build the cluster and load the data
+│   ├── README.md
+│   ├── m1_cluster.sh               HTCondor cluster setup
+│   ├── m2_storage.sh               Storage setup (GlusterFS, NFS, S3)
+│   └── m3_data.sh                  Raw TLC data preparation
+├── workflow/                       Define the 106-job DAG
+│   ├── README.md
+│   ├── make_dag.py                 Writes taxi.dag (jobs, order, retries, priorities)
+│   └── job.sub                     HTCondor submit file shared by every job
+│   └── stats.sh                    Calculates a run's timings from its HTCondor history
+├── analysis/                       Code that the jobs run
+│   ├── README.md
+│   ├── download.sh                 DOWNLOAD: syncs raw files from S3 to shared storage
+│   ├── stage1.py                   STAGE 1: cleans one monthly file, counts trips by zone and hour
+│   ├── combine.py                  COMBINE: joins and checks the counts, splits them into 30 batches
+│   ├── stage2.py                   STAGE 2: estimates effects for one batch of zones
+│   ├── merge.py                    MERGE: final DiD results and charts
+│   ├── upload.sh                   UPLOAD: copies results to S3
+│   ├── crz_zones.csv               Class of each taxi zone: inside, outside or boundary
+│   └── extra/
+│       └── additional_analysis.py  Follow-up analysis, run outside the DAG
+└── results/
+    ├── README.md                   Notes on the results
+    ├── did_summary.csv             Final DiD estimates
+    └── *.png                       Charts
+```
 ```
 
 ## How to run
 
-Run this on the **submit** node, once the pool and the Gluster volume are up.
+**Before you start**
 
-1. Check that the pool is healthy:
-   ```bash
-   condor_status            # all 3 execute nodes should be listed
-   sudo gluster volume status gv0   # all bricks Online = Y
-   ```
-2. Create a **new, empty** run folder. Reusing an old folder makes DAGMan resume from a rescue file.
-   ```bash
-   mkdir -p ~/runs/<run-name> && cd ~/runs/<run-name>
-   python3 [path/to/make_dag.py] [arguments]
-   ```
-3. Submit and watch:
-   ```bash
-   condor_submit_dag taxi.dag
-   condor_q -dag -nobatch
-   tail -f taxi.dag.dagman.out
-   ```
-4. The run is finished when `taxi.dag.dagman.out` shows `EXITING WITH STATUS 0`. Then:
-   ```bash
-   [path/to/stats.sh] .
-   ```
+- The pool is running and `/mnt/gluster` is mounted.
+- The execute nodes have pandas, pyarrow, scikit-learn and matplotlib.
+- The repository is cloned to `~/ds` on submit.
+- The raw TLC files and `taxi_zone_lookup.csv` are in `s3://<bucket>/raw/`.
+
+**1. Check the cluster**
+
+```bash
+condor_status                        # on submit: exec1-3 are listed
+sudo gluster volume status gv0       # on an execute node: every brick shows Online = Y
+```
+
+**2. Clear old outputs.** Never do this while a workflow is running.
+
+```bash
+rm -rf /mnt/gluster/ds/{stage1,combined,stage2,results}/*
+```
+
+**3. Submit from a new folder.** Reusing a folder can make DAGMan resume an old run.
+
+```bash
+mkdir -p ~/runs/<run-name>/out && cd ~/runs/<run-name>
+python3 ~/ds/workflow/make_dag.py <bucket>
+cp ~/ds/workflow/job.sub .
+condor_submit_dag taxi.dag
+```
+
+For NFS, clear the same four folders under `/srv/nfs/ds/` instead, and add `/mnt/nfs` after `<bucket>`.
+
+**4. Watch and check**
+
+```bash
+condor_q -dag -nobatch
+tail -f taxi.dag.dagman.out          # success: EXITING WITH STATUS 0
+cat /mnt/gluster/ds/results/did_summary.csv
+```
 
 ## Results
 
-**Analysis** (2024 vs 2025, yellow, green and FHVHV trips):
-
 | Measure | Estimate | 95% CI |
 |---|---|---|
-| Absolute DiD | −122.2 trips per zone per day | −161.4 to −79.0 |
-| Percentage DiD | −6.106 percentage points | −6.963 to −5.156 |
+| DiD, drop-offs per zone per day | −122.2 | −161.4 to −79.0 |
+| DiD, percentage points | −6.106 | −6.963 to −5.156 |
 
-Placebo tests within 2024 gave −1.535 and −1.869 pp. Inside and outside zones were already drifting apart before the policy, so we report the result as an association, not a proven causal effect.
+Drop-offs fell inside the zone relative to outside. Placebo tests within 2024 also gave non-zero results (−1.535 and −1.869 percentage points), which mix trend with seasonality. We therefore report an association of uncertain size, not a proven causal effect.
 
-**Data volume:** 570,587,759 trips kept (99.37%). 3,615,242 trips were dropped for invalid fares and 1,046 for invalid dates.
+**Data quality:** 570,587,759 of 574,204,047 trips were kept (99.37%). 3,615,242 were dropped for a negative fare and 1,046 for a bad date.
 
-**Benchmarks** (active phase time = Stage 1 span + COMBINE + Stage 2 span + MERGE; mean of repeated runs, in seconds):
+## Performance
+
+Active phase time in seconds, mean of two runs. It leaves out DOWNLOAD, UPLOAD and the waits between phases.
 
 | Storage | 2 execute nodes | 3 execute nodes | Speed-up |
 |---|---|---|---|
-| GlusterFS replica 3 | 197.5 | 140 | 1.41× |
+| GlusterFS, replica 3 | 197.5 | 140 | 1.41× |
 | NFS | 185 | 119.5 | 1.55× |
 
-End-to-end workflow time stayed about the same (643–644 s on GlusterFS, 624 s on NFS), because most of it is scheduling waits between phases, not computing. Every run produced an identical `did_summary.csv`.
+Total workflow time did not improve with a third node: 643-644 s on GlusterFS and 624 s on NFS. Most of it is waiting between phases. NFS was faster, but GlusterFS was chosen because it survives the loss of a node.
 
 ## Fault-tolerance test
 
-During a full run (21 December), exec2 was force-stopped in the middle of Stage 1.
+On 21 December, exec2 was force-stopped during Stage 1.
 
-- HTCondor detected the lost jobs and reran the 2 affected jobs on exec1 and exec3.
-- GlusterFS kept serving the data from the other two bricks.
-- After exec2 was restarted, Gluster self-heal restored its brick (77 heal operations).
-- The run finished with `STATUS 0`, all 106 jobs complete, and a result identical to every other run.
+- Its two running jobs were evicted and rerun on exec1 and exec3.
+- GlusterFS kept working from the other two copies, then healed exec2's copy after it restarted.
+- All 106 jobs finished, and `did_summary.csv` was identical to the reference run.
 
-## Known issues and lessons
+## Known limitations
 
-- **Idle claims:** after a job finishes, its slot stays claimed for a while and holds a CPU. This is why end-to-end time doesn't fall when nodes are added. `CLAIM_WORKLIFE = 0` reduced the workflow time (644 → 564 s) but distorted the per-phase measurements, so the default was kept for benchmarking.
-- **Memory requests** were set from measured peaks, because HTCondor under-reports memory for short jobs.
-- The full issue log is in Appendix B of the report.
+- Finished jobs' slots stay claimed for a while and hold CPUs, which causes most of the waiting between phases. Setting `CLAIM_WORKLIFE = 0` cut workflow time from 644 s to 564 s but raised active phase time from 196 s to 510 s, so the default was kept.
+- Each benchmark setup was run only twice.
+- GlusterFS and NFS traffic inside the cluster is not encrypted. The data is public.
 
 ## Security
 
-- No AWS keys, SSH keys or pool password are stored in this repository. Nodes use the Learner Lab IAM role (`LabRole`).
+- No AWS keys, SSH keys or pool passwords are stored in this repository.
+- Nodes reach S3 through the Learner Lab instance role.
 - The S3 bucket blocks all public access.
-- Public IPs change on every lab restart and are not recorded here.
 
-## Data source and acknowledgements
+## Data and acknowledgements
 
-- NYC Taxi & Limousine Commission (TLC) Trip Record Data: public, with no personal information. We aggregated it to zone-hour level.
-- [AI tools used and what for, matching the report's AI acknowledgement]
+- [NYC TLC Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page): public data with no passenger names. We count trips by zone and hour and make no attempt to identify anyone.
+- Workflow files are adapted from the NET3204 DAGMan material and the HTCondor documentation.

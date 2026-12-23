@@ -76,7 +76,8 @@ ds-taxi-htcondor/
 └── results/
     ├── README.md                   Notes on the results
     ├── did_summary.csv             Final DiD estimates
-    └── *.png                       Charts
+    ├── did_comparison.png          Chart: change inside vs outside the zone
+    └── zone_changes.png            Chart: change for each taxi zone
 ```
 
 ## How to run

@@ -167,3 +167,9 @@ On 21 December, exec2 was force-stopped during Stage 1.
 
 - [NYC TLC Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page): public data with no passenger names. We count trips by zone and hour and make no attempt to identify anyone.
 - Workflow files are adapted from the NET3204 DAGMan material and the HTCondor documentation.
+
+## AI Usage Acknowledgement
+
+- **Yi Jong (M4):** OpenAI ChatGPT was used to assist with
+  the implementation and local testing of the supplementary
+  analysis script (`analysis/extra/additional_analysis.py`).

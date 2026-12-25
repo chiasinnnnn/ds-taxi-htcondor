@@ -176,3 +176,5 @@ On 21 December, exec2 was force-stopped during Stage 1.
 - **Jeremy (M2):** Claude was used to assist with 
   troubleshooting and correcting commands in the storage setup
   script (`setup/m2_storage.sh`).
+- **Chia Sin (M1):** Claude was used to assist with drafting the workflow files
+  (`workflow/job.sub`, `workflow/make_dag.py`).

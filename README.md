@@ -173,3 +173,6 @@ On 21 December, exec2 was force-stopped during Stage 1.
 - **Yi Jong (M4):** OpenAI ChatGPT was used to assist with
   the implementation and local testing of the supplementary
   analysis script (`analysis/extra/additional_analysis.py`).
+- **Jeremy (M2):** Claude was used to assist with 
+  troubleshooting and correcting commands in the storage setup
+  script (`setup/m2_storage.sh`).

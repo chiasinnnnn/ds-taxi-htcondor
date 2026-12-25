@@ -29,7 +29,8 @@ sudo mkdir -p /mnt/gluster
 echo 'localhost:/gv0 /mnt/gluster glusterfs defaults,_netdev,x-systemd.requires=glusterd.service,x-systemd.automount 0 0' | sudo tee -a /etc/fstab
 # submit:
 sudo apt install -y glusterfs-client
-echo 'exec1:/gv0 /mnt/gluster glusterfs defaults,_netdev,backup-volfile-servers=exec2 0 0' | sudo tee -a /etc/fstab
+# x-systemd.automount added after the 11 Dec boot-order issue (mounts on first use)
+echo 'exec1:/gv0 /mnt/gluster glusterfs defaults,_netdev,x-systemd.automount,backup-volfile-servers=exec2 0 0' | sudo tee -a /etc/fstab
 # submit, exec1, exec2:
 sudo systemctl daemon-reload && sudo mount -a
 

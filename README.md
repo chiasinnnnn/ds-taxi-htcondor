@@ -136,12 +136,16 @@ Drop-offs fell inside the zone relative to outside. Placebo tests within 2024 al
 
 Active phase time in seconds, mean of two runs. It leaves out DOWNLOAD, UPLOAD and the waits between phases.
 
-| Storage | 2 execute nodes | 3 execute nodes | Speed-up |
-|---|---|---|---|
-| GlusterFS, replica 3 | 197.5 | 140 | 1.41× |
-| NFS | 185 | 119.5 | 1.55× |
+| Storage | 1 execute node | 2 execute nodes | 3 execute nodes | Speed-up, 2 to 3 nodes |
+|---|---|---|---|---|
+| GlusterFS, replica 3 | 400.5 | 197.5 | 140 | 1.41× |
+| NFS | not run | 185 | 119.5 | 1.55× |
 
-Total workflow time did not improve with a third node: 643-644 s on GlusterFS and 624 s on NFS. Most of it is waiting between phases. NFS was faster, but GlusterFS was chosen because it survives the loss of a node.
+On GlusterFS, active phase time was 2.86× faster with three nodes than with one.
+
+Total workflow time, which includes the waits, fell from 965 s with one node to 643-644 s with two on GlusterFS. A third node did not improve it: it stayed at 643-644 s on GlusterFS and 624 s on NFS, because most of that time is waiting between phases. NFS was faster, but GlusterFS was chosen because it survives the loss of a node.
+
+For the one-node runs, HTCondor job execution was turned off on exec2 and exec3, while their GlusterFS bricks stayed online.
 
 ## Fault-tolerance test
 
@@ -154,7 +158,8 @@ On 21 December, exec2 was force-stopped during Stage 1.
 ## Known limitations
 
 - Finished jobs' slots stay claimed for a while and hold CPUs, which causes most of the waiting between phases. Setting `CLAIM_WORKLIFE = 0` cut workflow time from 644 s to 564 s but raised active phase time from 196 s to 510 s, so the default was kept.
-- Each benchmark setup was run only twice.
+- Each benchmark setup was run only twice, and the one-node setup was run on GlusterFS only.
+- Automatic Ubuntu updates can restart HTCondor and bring back nodes that were turned off. This spoiled one benchmark run, which was excluded and repeated. Check the job counts per node after every run.
 - GlusterFS and NFS traffic inside the cluster is not encrypted. The data is public.
 
 ## Security

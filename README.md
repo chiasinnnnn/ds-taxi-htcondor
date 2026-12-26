@@ -184,4 +184,4 @@ On 21 December, exec2 was force-stopped during Stage 1.
 - **Chia Sin (M1):** Claude was used to explain settings and help fix errors
   (`workflow/job.sub`, `workflow/make_dag.py`).
 - **Khai Shuen (M3):** Claude was used to assist with planning the overall repository structure (`README.md`), explaining programming concepts, reviewing execution outputs and identifying potential errors (`setup/m3_data.sh`, `analysis/download.sh`, `analysis/stage1.py` and
-  `analysis/combine.py)
+  `analysis/combine.py`)
